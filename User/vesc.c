@@ -5,9 +5,11 @@
 #define VESC_CAN_SET_POS     4U
 #define VESC_CAN_BROADCAST 255U
 
-float Hand_Break_Current = 0;
+float Hand_Break_Current = 20.0;
 float Soft_Break_Current = 0.5;
 uint8_t hand_note = 0;
+float brake_tick = 0;
+float position_memory = 0.0f;
 VESC_Motor vesc_motors[VESC_MOTOR_NUM];
 CAN_PACKET_ID cmd = CAN_PACKET_SET_DUTY;
 /**
@@ -66,14 +68,18 @@ void VESC_Speed_Mode(uint8_t index, float target_speed)
         return;
     }
     if(target_speed == 0){
-        if(fabs(vesc_motors[index].erpm/21) < 50.0f)//转速小于50时，手刹
+			if(fabs(vesc_motors[index].erpm/21) < 50.0f && (HAL_GetTick() - brake_tick) < 500)//转速小于50时，手刹
+                                                                                              //延时500ms，转化为位置自锁，按需调节
         {
+            position_memory = vesc_motors[index].position_deg;
             hand_note = 1;
             cmd = CAN_PACKET_SET_CURRENT_HANDBRAKE;
             VESC_SetTarget(index, cmd, Hand_Break_Current*1000);  //电调处解码时电流会被除以1000，故需要乘回来
-        }else {//其他情况软刹车
-            cmd = CAN_PACKET_SET_CURRENT_BRAKE;
-            VESC_SetTarget(index, cmd, Soft_Break_Current*1000);//软刹车电流
+        }else if(fabs(vesc_motors[index].erpm/21) == 0.0f){
+            VESC_Position_Mode(index, position_memory);
+        }else if(fabs(vesc_motors[index].erpm/21) > 50.0f){//减速过渡态，辅助完成手刹和自锁的切换，线性曲线需在上位机里自设，因为我懒的写
+						brake_tick = HAL_GetTick();
+            VESC_SetTarget(index, VESC_CAN_SET_RPM, 30.0f);
         }
     }else{
         if(hand_note == 1){//手刹到速度模式之间必须经过一个0A的卸电流过程

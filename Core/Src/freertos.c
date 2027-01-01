@@ -115,7 +115,7 @@ void MX_FREERTOS_Init(void) {
 void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN StartDefaultTask */
-	if (VESC_SetID(0U, 76U) != HAL_OK) {
+	if (VESC_SetID(0U, 7U) != HAL_OK) {
 			Error_Handler();
 	}
 
