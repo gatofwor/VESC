@@ -67,6 +67,31 @@ void VESC_Speed_Mode(uint8_t index, float target_speed)
     if (index >= VESC_MOTOR_NUM || vesc_motors[index].command == 0U) {
         return;
     }
+    // float step = chassis_S_speed(target_speed);
+    // if(step == 0){
+    //     if((HAL_GetTick() - brake_tick) < 500)//转速小于50时，手刹
+    //                                           //延时500ms，转化为位置自锁，按需调节
+    //     {
+    //         position_memory = vesc_motors[index].position_deg;
+    //         hand_note = 1;
+    //         cmd = CAN_PACKET_SET_CURRENT_HANDBRAKE;
+    //         VESC_SetTarget(index, cmd, Hand_Break_Current*1000);  //电调处解码时电流会被除以1000，故需要乘回来
+    //     }else if(fabs(vesc_motors[index].erpm/21) == 0.0f){
+    //         VESC_Position_Mode(index, position_memory);
+    //     }
+    // }else{
+    //     if(hand_note == 1){
+    //         cmd = CAN_PACKET_SET_CURRENT_HANDBRAKE;
+    //         VESC_SetTarget(index, cmd, 0.0f);
+    //         hand_note = 0;
+    //     }else{
+    //         brake_tick = HAL_GetTick();
+    //         VESC_SetTarget(index, VESC_CAN_SET_RPM, step);
+    //     }
+    // }
+
+
+
     if(target_speed == 0){
 			if(fabs(vesc_motors[index].erpm/21) < 50.0f && (HAL_GetTick() - brake_tick) < 500)//转速小于50时，手刹
                                                                                               //延时500ms，转化为位置自锁，按需调节
@@ -205,4 +230,34 @@ void VESC_Return_Process(const FDCAN_RxHeaderTypeDef *header, const uint8_t *dat
             break;
         }
     }
+}
+float flexible = 2;
+float S_start = 0;
+float current = 0;
+float length = 100;//理想加减速点的总和，即仅是加速阶段和减速阶段的点
+float target_last = 0;
+float num;
+int i = 0;
+#define DEAD_END_S 10.0f
+/**
+ * @brief AAA电抗S曲线
+ */
+float chassis_S_speed(float target){
+    num = length / 2;
+    if(target != target_last){
+        S_start = current;
+        target_last = target;
+        i = 0;
+    }else if(fabs(target - current) > DEAD_END_S){
+        float p0 = 1.0f / (1.0f + expf(flexible));
+        float p  = 1.0f / (1.0f + expf(-(flexible / num) * i + flexible));
+        current = S_start + (target - S_start) * (p - p0) / (1.0f - p0);
+        i++;
+    }else{
+        current = target;
+        target_last = target;
+        S_start = target_last;
+        i = 0;
+    }
+    return current;
 }

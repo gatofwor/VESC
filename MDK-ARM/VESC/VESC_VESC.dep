@@ -49,7 +49,7 @@ I (../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h)(0x6B332809)
 I (../Core/Inc/fdcan.h)(0x6B332966)
 I (../Core/Inc/tim.h)(0x6B33284E)
 I (../Core/Inc/gpio.h)(0x6B33284C)
-I (..\User\vesc.h)(0x6B362F64)
+I (..\User\vesc.h)(0x6B37AC21)
 F (../Core/Src/gpio.c)(0x6B33284C)(--c99 -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ..\User-I.\RTE\_VESC-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\6.2.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o vesc\gpio.o --omf_browse vesc\gpio.crf --depend vesc\gpio.d)
 I (../Core/Inc/gpio.h)(0x6B33284C)
 I (../Core/Inc/main.h)(0x6B33284E)
@@ -135,7 +135,7 @@ I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h)(0x6B332849)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h)(0x6B332849)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h)(0x6B332849)
 I (../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h)(0x6B332809)
-I (..\User\vesc.h)(0x6B362F64)
+I (..\User\vesc.h)(0x6B37AC21)
 I (../Core/Inc/fdcan.h)(0x6B332966)
 F (../Core/Src/fdcan.c)(0x6B348132)(--c99 -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ..\User-I.\RTE\_VESC-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\6.2.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o vesc\fdcan.o --omf_browse vesc\fdcan.crf --depend vesc\fdcan.d)
 I (../Core/Inc/fdcan.h)(0x6B332966)
@@ -175,7 +175,7 @@ I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr.h)(0x6B332849)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h)(0x6B332849)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h)(0x6B332849)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h)(0x6B332849)
-I (..\User\vesc.h)(0x6B362F64)
+I (..\User\vesc.h)(0x6B37AC21)
 F (../Core/Src/tim.c)(0x6B33284E)(--c99 -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ..\User-I.\RTE\_VESC-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\6.2.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o vesc\tim.o --omf_browse vesc\tim.crf --depend vesc\tim.d)
 I (../Core/Inc/tim.h)(0x6B33284E)
 I (../Core/Inc/main.h)(0x6B33284E)
@@ -1243,8 +1243,8 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6B332824)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/task.h)(0x6B332824)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/list.h)(0x6B332824)
-F (..\User\vesc.c)(0x6B376D47)(--c99 -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ..\User-I.\RTE\_VESC-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\6.2.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o vesc\vesc.o --omf_browse vesc\vesc.crf --depend vesc\vesc.d)
-I (..\User\vesc.h)(0x6B362F64)
+F (..\User\vesc.c)(0x6B38620E)(--c99 -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ..\User-I.\RTE\_VESC-IC:\Keil_v5\ARM\PACK\ARM\CMSIS\6.2.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o vesc\vesc.o --omf_browse vesc\vesc.crf --depend vesc\vesc.d)
+I (..\User\vesc.h)(0x6B37AC21)
 I (../Core/Inc/fdcan.h)(0x6B332966)
 I (../Core/Inc/main.h)(0x6B33284E)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h)(0x6B332849)

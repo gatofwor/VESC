@@ -97,5 +97,6 @@ void VESC_Position_Mode(uint8_t index, float target_degrees);
 HAL_StatusTypeDef VESC_GetMotor(uint8_t index, VESC_Motor *motor);
 HAL_StatusTypeDef VESC_Send(void);
 void VESC_Return_Process(const FDCAN_RxHeaderTypeDef *header, const uint8_t *data);
+float chassis_S_speed(float target);
 
 #endif
